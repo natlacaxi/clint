@@ -1,0 +1,54 @@
+# À placer dans le dépôt : .github/workflows/deploy.yml
+# Usage : envoie TalcoInterimCloud.zip à la racine du dépôt (branche main) -> dézippé et publié sur GitHub Pages.
+# Réglage unique : Settings > Pages > Source = "GitHub Actions".
+name: Déployer TalcoCloud
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "TalcoInterimCloud.zip"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dézipper et forcer la mise à jour
+        run: |
+          set -e
+          mkdir _site
+          unzip -q -o TalcoInterimCloud.zip -d _site
+          # si le zip contient un dossier racine unique, on le remonte
+          if [ ! -f _site/index.html ] && [ "$(ls -1 _site | wc -l)" = "1" ]; then
+            mv _site/*/* _site/ && rmdir _site/* 2>/dev/null || true
+          fi
+          V=$(date +%s)
+          sed -i "s/__V__/$V/g" _site/index.html _site/sw.js
+          echo "{\"v\":\"$V\"}" > _site/version.json
+          touch _site/.nojekyll
+          ls -R _site | head -50
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: dep
+        uses: actions/deploy-pages@v4
+        
