@@ -1,0 +1,14 @@
+/* ---------- Boutons communs ---------- */
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border-radius:999px;padding:11px 18px;font-weight:500;white-space:nowrap;box-shadow:var(--shadow);transition:transform .12s}
+.pill svg{width:20px;height:20px}
+.pill:active,.circle-btn:active{transform:scale(.96)}
+.pill-gold{background:var(--gold);color:var(--gold-ink);font-weight:600}
+.circle-btn{position:relative;width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:var(--shadow);flex:none;transition:transform .12s,opacity .15s}
+.circle-btn.gold{background:var(--gold);color:var(--chk)}
+.circle-btn.gold svg{stroke-width:2.6}
+.circle-btn[disabled]{opacity:.4;cursor:default;pointer-events:none}
+.circle-btn.sm{width:44px;height:44px}
+.circle-btn .dot{position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
+.circle-btn .dot[data-s="saving"]{background:var(--warn)}
+.circle-btn .dot[data-s="offline"],.circle-btn .dot[data-s="error"]{background:var(--danger)}
+

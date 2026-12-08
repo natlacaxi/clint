@@ -1,0 +1,56 @@
+/* ---------- Conversation ---------- */
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:calc(8px + var(--sat)) 10px 8px;border-bottom:.5px solid var(--sep);background:color-mix(in srgb,var(--pane) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);flex:none}
+.backbtn{display:inline-flex;align-items:center;color:var(--gold-text);font-size:17px;justify-self:start;padding:8px 6px 8px 0}
+.backbtn svg{width:28px;height:28px;stroke-width:2.4;margin-left:-6px}
+.ctitle{min-width:0;text-align:center}
+#convTitle{width:100%;text-align:center;border:0;background:none;outline:none;font-weight:600;font-size:17px;padding:2px 4px;text-overflow:ellipsis}
+#convTitle::placeholder{color:var(--sub)}
+.csub{font-size:12px;color:var(--sub);display:flex;gap:6px;align-items:center;justify-content:center}
+.csub i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.csub[data-s="saving"] i{background:var(--warn)}
+.csub[data-s="offline"] i,.csub[data-s="error"] i{background:var(--danger)}
+.cact{display:flex;gap:6px;justify-self:end;align-items:center}
+.savebtn{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--gold-ink);font-weight:600;font-size:15px;border-radius:999px;padding:9px 14px;transition:transform .12s,background .2s}
+.savebtn svg{width:19px;height:19px;stroke-width:2.6}
+.savebtn:active{transform:scale(.96)}
+.savebtn[data-state="done"]{background:var(--ok);color:#fff}
+.morebtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--gold-text)}
+.morebtn:hover{background:var(--fill)}
+
+.tscroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:6px}
+.thread{display:flex;flex-direction:column;gap:6px;padding:12px 16px 8px;max-width:820px;margin:0 auto;width:100%}
+.tsep{align-self:center;font-size:12.5px;font-weight:500;color:var(--sub);margin:16px 0 6px}
+.msg{align-self:flex-end;max-width:min(90%,580px);display:flex;flex-direction:column;align-items:flex-end;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.grow{display:inline-grid;background:var(--bubble);border-radius:20px 20px 6px 20px;min-width:70px;max-width:100%}
+.grow::after,.grow>textarea{grid-area:1/1;padding:10px 15px;font-size:17px;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}
+.grow::after{content:attr(data-v) " ";visibility:hidden;pointer-events:none}
+.grow>textarea{resize:none;overflow:hidden;border:0;outline:0;background:none;width:100%;min-width:0;border-radius:inherit}
+.mfoot{display:flex;align-items:center;gap:2px;height:24px;margin:1px 4px 0 0;font-size:12px;color:var(--sub)}
+.mfoot .acts{display:flex;opacity:0;transition:opacity .15s}
+.msg:hover .acts,.msg:focus-within .acts{opacity:1}
+.mact{width:26px;height:24px;display:grid;place-items:center;border-radius:8px;color:var(--sub)}
+.mact:hover{background:var(--fill);color:var(--ink)}
+.mact svg{width:16px;height:16px}
+.mtime{margin:0 4px}
+.tempty{text-align:center;color:var(--sub);padding:56px 24px;line-height:1.5}
+.tempty strong{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+
+.composer{flex:none;display:flex;align-items:flex-end;gap:8px;padding:8px 12px calc(8px + var(--sab));border-top:.5px solid var(--sep);background:var(--pane)}
+.composer>div{flex:1;max-width:820px}
+.composer-in{background:var(--fill);border-radius:22px;padding:0}
+#composeTa{display:block;width:100%;border:0;outline:0;background:none;resize:none;padding:9px 16px;font-size:17px;line-height:1.35;max-height:180px;overflow-y:auto}
+#composeTa::placeholder{color:var(--sub)}
+.sendbtn{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--chk);display:grid;place-items:center;flex:none;transition:opacity .15s,transform .1s}
+.sendbtn svg{stroke-width:2.8;width:22px;height:22px}
+.sendbtn:disabled{opacity:.3;cursor:default}
+.sendbtn:active{transform:scale(.92)}
+.composer-wrap{width:100%;display:flex;justify-content:center;border-top:0}
+.composer{width:100%;max-width:860px;margin:0 auto;border-top:0}
+.cbar{flex:none;border-top:.5px solid var(--sep);background:var(--pane)}
+
+.blank{margin:auto;text-align:center;color:var(--sub);padding:30px;max-width:340px;line-height:1.5}
+.blank img{width:92px;height:92px;border-radius:22px;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.blank strong{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+#convMain{display:flex;flex-direction:column;flex:1;min-height:0}
+

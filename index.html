@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="google-site-verification" content="TUBi6xTFf23UYii6oMmOaSj-DRsPRPsgWL4_IAmncho" />
+<title>TalcoCloud – TalcoInterimCloud | Bloc-notes en ligne ITN Talco</title>
+<meta name="description" content="TalcoInterimCloud (TalcoCloud, ITN Talco) : le bloc-notes en ligne avec dossiers et étiquettes, accessible avec un code à 6 chiffres, synchronisé en temps réel et installable comme une application.">
+<meta name="keywords" content="TalcoInterimCloud, Talco Interim Cloud, TalcoCloud, Talco Cloud, Cloud Talco, Talco, ITN, ITN Talco, Talco ITN, ITNB Talco, Talco ITNB, InterimCloud, Interim Cloud, InterimDloud, Talco Interim, bloc-notes en ligne, notes en ligne, bloc notes cloud">
+<meta name="robots" content="index, follow">
+<meta name="application-name" content="TalcoCloud">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TalcoCloud">
+<meta property="og:title" content="TalcoCloud – TalcoInterimCloud">
+<meta property="og:description" content="Le bloc-notes en ligne avec dossiers et étiquettes. Un code à 6 chiffres, synchronisation en temps réel, installable.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TalcoCloud">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TalcoInterimCloud",
+ "alternateName":["TalcoCloud","Talco Cloud","Cloud Talco","ITN Talco","Talco ITN","ITNB Talco","Talco","InterimCloud"],
+ "applicationCategory":"ProductivityApplication","operatingSystem":"Web, iOS, Android, Windows, macOS",
+ "inLanguage":"fr","description":"Bloc-notes en ligne avec dossiers et étiquettes, synchronisé en temps réel."}
+</script>
+<link rel="stylesheet" href="css/base.css?v=1796714454">
+<link rel="stylesheet" href="css/buttons.css?v=1796714454">
+<link rel="stylesheet" href="css/auth.css?v=1796714454">
+<link rel="stylesheet" href="css/layout.css?v=1796714454">
+<link rel="stylesheet" href="css/note.css?v=1796714454">
+<link rel="stylesheet" href="css/sheets.css?v=1796714454">
+<link rel="stylesheet" href="css/wide.css?v=1796714454">
+<link rel="stylesheet" href="css/apple.css?v=1796714454">
+<link rel="stylesheet" href="css/glass.css?v=1796714454">
+<script>try{var s=JSON.parse(localStorage.getItem("talco.settings")||"{}"),t=s.theme||"dark";t==="auto"?document.documentElement.removeAttribute("data-theme"):document.documentElement.setAttribute("data-theme",t);document.documentElement.style.background=t==="light"?"#f2f2f7":"#000"}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body>
+
+<noscript><p style="padding:24px;font-family:sans-serif">TalcoInterimCloud (TalcoCloud, ITN Talco) a besoin de JavaScript pour fonctionner.</p></noscript>
+
+<!-- ======= ACCÈS ======= -->
+<main id="auth" hidden>
+  <div class="auth-wrap">
+    <button class="pill auth-install" data-install hidden><span data-i="download"></span>Installer l'app</button>
+    <div class="auth-card">
+      <div class="auth-brand"><img class="auth-logo" src="icon.svg" width="88" height="88" alt="Logo TalcoInterimCloud">
+      <h1>TalcoInterimCloud</h1>
+      <p class="auth-tag">Tes notes, partout, avec ton code à 6 chiffres.</p>
+      </div><div class="auth-form"><div class="seg" role="tablist">
+        <button role="tab" id="tab-login" aria-selected="true">Se connecter</button>
+        <button role="tab" id="tab-create" aria-selected="false">Créer un compte</button>
+      </div>
+      <p class="lead" id="lead"></p>
+      <div class="cells" id="cells" aria-label="Code à 6 chiffres">
+        <input class="cell" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 1">
+        <input class="cell" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 2">
+        <input class="cell" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 3">
+        <input class="cell" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 4">
+        <input class="cell" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 5">
+        <input class="cell" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 6">
+      </div>
+      <div class="msg-err" id="authMsg" role="alert"></div>
+      <button class="btn-gold" id="authBtn" disabled>Se connecter</button>
+      <button class="linkbtn" id="genBtn" hidden>Générer un code au hasard</button>
+      <p class="fine" id="fine"></p></div>
+    </div>
+    <p class="seo">TalcoInterimCloud, aussi appelé TalcoCloud, Cloud Talco ou ITN Talco : un bloc-notes en ligne façon Notes d'Apple, avec connexion par code à 6 chiffres et synchronisation en temps réel.</p>
+  </div>
+</main>
+
+<!-- ======= APPLICATION ======= -->
+<div id="app" data-view="list" hidden>
+  <section class="pane pane-list" id="paneList" data-sel="0" data-lm="folders">
+    <div class="view" id="foldersView">
+      <header class="topbar">
+        <button class="pill" id="newFolderBtn" aria-label="Nouveau dossier"><span data-i="folderplus"></span>Dossier</button>
+        <div class="tb-right">
+          <button class="pill" id="editFoldersBtn">Modifier</button>
+          <button class="circle-btn sm" id="setBtn" aria-label="Réglages"><span data-i="gear"></span></button>
+          <button class="circle-btn sm" id="accBtn" aria-label="Mon compte"><span data-i="user"></span><span class="dot" id="syncDot" data-s="saved"></span></button>
+        </div>
+      </header>
+      <div class="lscroll"><h1 class="bigtitle">Dossiers</h1><button class="search fake" id="fakeSearch" type="button"><span data-i="search"></span>Rechercher</button><div id="folderList"></div></div>
+    </div>
+    <div class="view" id="notesView">
+      <header class="topbar">
+        <div>
+          <button class="pill only-normal" id="backFolders"><span data-i="chevron"></span>Dossiers</button>
+          <button class="pill only-sel" id="selAllBtn">Tout sélectionner</button>
+        </div>
+        <div class="tb-right">
+          <button class="pill only-normal" id="selBtn">Sélectionner</button>
+          <button class="circle-btn gold only-sel" id="doneBtn" aria-label="Terminer la sélection"><span data-i="check"></span></button>
+        </div>
+      </header>
+      <div class="lscroll" id="lscroll">
+        <h1 class="bigtitle" id="bigTitle">Notes</h1>
+        <p class="subtitle" id="subTitle"></p>
+        <label class="search"><span data-i="search"></span><input id="search" type="search" placeholder="Rechercher" autocomplete="off" aria-label="Rechercher"><button type="button" class="mic" id="micBtn" aria-label="Dictée vocale"><span data-i="mic"></span></button></label>
+        <div id="groups"></div>
+      </div>
+    </div>
+    <footer class="bottombar">
+      <div class="bb only-normal">
+        <button class="circle-btn" id="newBtn" aria-label="Nouvelle note"><span data-i="compose"></span></button>
+      </div>
+      <div class="bb only-sel">
+        <button class="circle-btn" id="moveBtn" aria-label="Déplacer vers un dossier" disabled><span data-i="folder"></span></button>
+        <button class="circle-btn" id="tagBtn" aria-label="Étiquettes" disabled><span data-i="hash"></span></button>
+        <button class="circle-btn" id="trashBtn" aria-label="Supprimer" disabled><span data-i="trash"></span></button>
+      </div>
+    </footer>
+  </section>
+
+  <section class="pane pane-conv" id="paneConv">
+    <div class="blank" id="convBlank">
+      <button class="circle-btn sm sidebtn" id="sideBtn2" aria-label="Afficher les dossiers"><span data-i="sidebar"></span></button>
+      <img src="icon.svg" alt="">
+      <strong>Aucune note ouverte</strong>
+      Choisis une note dans la liste ou crée-en une nouvelle.
+    </div>
+    <div id="convMain" hidden>
+      <header class="chead">
+        <button class="morebtn sidebtn" id="sideBtn" aria-label="Afficher ou masquer les dossiers"><span data-i="sidebar"></span></button>
+        <button class="backbtn" id="backBtn" aria-label="Retour"><span data-i="chevron"></span><span id="backTxt">Notes</span></button>
+        <div class="csub" id="convSub" data-s="saved"><i></i><span id="convSubTxt"></span></div>
+        <div class="cact">
+          <button class="savebtn" id="saveBtn" aria-label="Enregistrer maintenant" title="Enregistrer maintenant (Ctrl+S)"><span data-i="check"></span><span id="saveTxt">Enregistrer</span></button>
+          <button class="morebtn" id="copyBtn" aria-label="Copier la note"><span data-i="copy"></span></button>
+          <button class="morebtn" id="shareBtn" aria-label="Partager" hidden><span data-i="share"></span></button>
+          <button class="morebtn" id="moreBtn" aria-label="Plus d'options"><span data-i="more"></span></button>
+          
+        </div>
+      </header>
+      <div class="tscroll" id="tscroll">
+        <div class="nwrap">
+          <div class="ndate" id="nDate"></div>
+          <input id="nTitle" placeholder="Titre" autocomplete="off" aria-label="Titre de la note" enterkeyhint="next">
+          <div id="nBody" class="nbody" contenteditable="true" role="textbox" aria-multiline="true" data-ph="Commence à écrire…" aria-label="Texte de la note"></div>
+        </div>
+      </div>
+      <div class="ntools">
+        <button class="circle-btn sm" id="aaBtn" aria-label="Format : police, taille, couleur"><b style="font-size:17px">Aa</b></button>
+        <button class="circle-btn sm" data-k="chk" aria-label="Liste à cocher"><span data-i="chk"></span></button>
+        <button class="circle-btn sm" data-k="bul" aria-label="Liste à puces"><span data-i="bul"></span></button>
+        <button class="circle-btn sm" data-k="num" aria-label="Liste numérotée"><span data-i="num"></span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><header class="sh-head"><h2 id="sheetTitle"></h2><button class="circle-btn sm" id="sheetX" type="button" aria-label="Fermer"><span data-i="xmark"></span></button></header><div id="sheetBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script defer src="js/fb.js?v=1796714454"></script>
+<script defer src="js/util.js?v=1796714454"></script>
+<script defer src="js/settings.js?v=1796714454"></script>
+<script defer src="js/pwa.js?v=1796714454"></script>
+<script defer src="js/sheet.js?v=1796714454"></script>
+<script defer src="js/auth.js?v=1796714454"></script>
+<script defer src="js/state.js?v=1796714454"></script>
+<script defer src="js/sync.js?v=1796714454"></script>
+<script defer src="js/session.js?v=1796714454"></script>
+<script defer src="js/list.js?v=1796714454"></script>
+<script defer src="js/bulk.js?v=1796714454"></script>
+<script defer src="js/folders.js?v=1796714454"></script>
+<script defer src="js/notehtml.js?v=1796714454"></script>
+<script defer src="js/note.js?v=1796714454"></script>
+<script defer src="js/noteedit.js?v=1796714454"></script>
+<script defer src="js/format.js?v=1796714454"></script>
+<script defer src="js/notemenu.js?v=1796714454"></script>
+<script defer src="js/account.js?v=1796714454"></script>
+<script defer src="js/settingsui.js?v=1796714454"></script>
+<script defer src="js/side.js?v=1796714454"></script>
+<script defer src="js/main.js?v=1796714454"></script>
+<script defer src="js/update.js?v=1796714454"></script>
+</body>
+</html>
