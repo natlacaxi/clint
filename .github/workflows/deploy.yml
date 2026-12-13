@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -23,28 +23,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Décompresser le zip à la racine et commit
+        run: |
+          ZIP="$(ls *.zip 2>/dev/null | head -n 1)"
+          if [ -n "$ZIP" ]; then
+            echo "Décompression de $ZIP à la racine"
+            unzip -o -q "$ZIP" -d .
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add -A
+            git diff --cached --quiet || (git commit -m "Fichiers extraits de $ZIP" && git push)
+          fi
+          echo "Contenu de la racine :"
+          ls -la
+
       - name: Préparer le site
         run: |
-          mkdir -p _src _site
-          IDX="$(find . -name index.html -not -path './.git/*' -not -path './_src/*' -not -path './_site/*' | head -n 1)"
-          if [ -n "$IDX" ]; then
-            cp -a "$(dirname "$IDX")"/. _src/
-          else
-            ZIP="$(find . -maxdepth 2 -name '*.zip' -not -path './.git/*' | head -n 1)"
-            if [ -z "$ZIP" ]; then echo "Aucun index.html ni zip dans le dépôt"; ls -R; exit 1; fi
-            echo "Décompression de $ZIP"
-            unzip -q "$ZIP" -d _src
-            SUB="$(find _src -name index.html | head -n 1)"
-            if [ -z "$SUB" ]; then echo "index.html absent du zip"; ls -R _src; exit 1; fi
-            if [ "$(dirname "$SUB")" != "_src" ]; then mv "$(dirname "$SUB")" _src_real && rm -rf _src && mv _src_real _src; fi
-          fi
+          [ -f index.html ] || { echo "index.html introuvable à la racine"; ls -R; exit 1; }
           V="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
-          cp -a _src/. _site/
-          rm -rf _site/.git _site/.github _site/_src _site/_site _site/*.zip
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '*.zip' ./ _site/
           sed -i "s/__V__/$V/g" _site/index.html _site/sw.js
           echo "{\"v\":\"$V\"}" > _site/version.json
           touch _site/.nojekyll
-          ls _site
 
       - uses: actions/configure-pages@v5
 
