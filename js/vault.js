@@ -19,14 +19,14 @@ async function enc(o, key = vkey){ const iv = crypto.getRandomValues(new Uint8Ar
 async function dec(c){ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(c.iv) }, vkey, unb64(c.d)))); }
 
 /* ---------- Digicode tactile (clavier aussi) ---------- */
-function pinPad({ title, len, until = 0, check }){
+function pinPad({ title, len, until = 0, check, msg = "", pre: pre0 = "" }){
   return new Promise((res) => {
     const o = el("div", "vlay"); o.setAttribute("role", "dialog"); o.setAttribute("aria-label", title);
     o.innerHTML = '<div class="vbox"><h2></h2><div class="vdots"></div><p class="verr" role="alert"></p><div class="vkeys"></div><div class="vbar"><button type="button" class="vcancel"></button></div></div>';
     o.querySelector("h2").textContent = title;
     const dots = o.querySelector(".vdots"), err = o.querySelector(".verr"), keys = o.querySelector(".vkeys"), cb = o.querySelector(".vcancel");
     for (let i = 0; i < len; i++) dots.append(el("i"));
-    let pin = "", busy = false, tm = 0, pre = "";
+    let pin = "", busy = false, tm = 0, pre = pre0;
     const paint = () => [...dots.children].forEach((d, i) => d.classList.toggle("on", i < pin.length));
     const wait = (u) => {
       clearInterval(tm);
@@ -60,6 +60,7 @@ function pinPad({ title, len, until = 0, check }){
     });
     cb.textContent = T("Annuler"); cb.onclick = () => done(null);
     document.body.append(o);
+    if (msg) err.textContent = msg;
     if (until > Date.now()) wait(until);
   });
 }
@@ -78,15 +79,36 @@ async function checkPin(pin, step = 1, p1 = ""){
 function vLoad(ms){ return new Promise((r) => { const o = el("div", "vlay"); o.innerHTML = '<div class="vbox"><div class="vspin"></div><p class="vsub"></p></div>'; o.querySelector(".vsub").textContent = T("Vérification…"); document.body.append(o); setTimeout(() => { o.remove(); r(); }, ms); }); }
 const noCrypto = () => { if (window.crypto?.subtle) return false; toast("Navigateur non compatible (HTTPS requis)"); return true; };
 const blankNote = () => ({ title: "", body: "", html: "", folder: "Notes", tags: {}, pinned: false });
+async function checkBoth(p1, p2){
+  const L = lkGet(), m = vm(), base = T("Codes erronés");
+  if (L.until > Date.now()) return { ok: false, until: L.until, pre: base };
+  let ok, key = null;
+  if (m.salt2){ ok = (await kdf(p1, m.salt)).chk === m.chk && (await kdf(p2, m.salt2)).chk === m.chk2; if (ok) key = (await kdf(p1 + "|" + p2, m.salt)).key; }
+  else { const k = await kdf(p1 + "|" + p2, m.salt); ok = k.chk === m.chk; key = k.key; }
+  if (ok){ lkSet({ n: 0, until: 0 }); return { ok: true, key }; }
+  const n = L.n + 1, sec = LKS[Math.min(n, 9)], until = sec ? Date.now() + sec * 1000 : 0; lkSet({ n, until });
+  return until ? { ok: false, until, pre: base } : { ok: false, msg: base + " · " + (3 - n) + " " + T("essais restants") };
+}
 async function vUnlock(){
   if (!vOn() || noCrypto()) return false;
-  const m = vm(); let key = null, p1 = "";
-  const a = await pinPad({ title: T(m.dbl ? "Premier code" : "Saisis ton code"), len: m.len, until: lkGet().until, check: async (p) => { const r = await checkPin(p, 1); if (r.ok){ if (m.dbl) p1 = p; else key = r.key; } return r; } });
-  if (!a) return false;
-  if (m.dbl){
-    await vLoad(1000);
-    const c = await pinPad({ title: T("Deuxième code"), len: 6, until: lkGet().until, check: async (p) => { const r = await checkPin(p, 2, p1); if (r.ok) key = r.key; return r; } });
-    if (!c) return false;
+  const m = vm(); let key = null;
+  if (!m.dbl){
+    const a = await pinPad({ title: T("Saisis ton code"), len: m.len, until: lkGet().until, check: async (p) => { const r = await checkPin(p, 1); if (r.ok) key = r.key; return r; } });
+    if (!a) return false;
+  } else {
+    /* double authentification : l'erreur n'est annoncée qu'après les deux codes */
+    let msg = "", pre = "";
+    for (;;){
+      let p1 = "";
+      const a = await pinPad({ title: T("Premier code"), len: 6, until: lkGet().until, msg, pre, check: async (p) => { const L = lkGet(); if (L.until > Date.now()) return { ok: false, until: L.until, pre }; p1 = p; return { ok: true }; } });
+      if (!a) return false;
+      await vLoad(1000);
+      const c = await pinPad({ title: T("Deuxième code"), len: 6, check: async () => ({ ok: true }) });
+      if (!c) return false;
+      const r = await checkBoth(p1, c);
+      if (r.ok){ key = r.key; break; }
+      msg = r.msg || ""; pre = r.pre || "";
+    }
   }
   vkey = key; vault = {};
   for (const [id, c] of Object.entries(data.convs)){ if (!c.hidden) continue; try { vault[id] = c.enc ? await dec(c.enc) : blankNote(); } catch (e) { console.error(e); } }
@@ -152,11 +174,10 @@ async function newCode(len, dbl){
   const two = async (t1, n) => { const a = await pinPad({ title: T(t1), len: n, check: async () => ({ ok: true }) }); if (!a) return null; return pinPad({ title: T("Confirme ton code"), len: n, check: async (p) => p === a ? { ok: true } : { ok: false, msg: T("Les codes ne correspondent pas") } }); };
   const p1 = await two(dbl ? "Premier code" : "Crée ton code", len); if (!p1) return null;
   let p2 = ""; if (dbl){ await vLoad(1000); p2 = await two("Deuxième code", 6); if (!p2) return null; }
-  const salt = b64(crypto.getRandomValues(new Uint8Array(16))), k = await kdf(p1, salt), o = { len, dbl: !!dbl, salt, chk: k.chk, key: k.key };
-  if (dbl){ o.salt2 = b64(crypto.getRandomValues(new Uint8Array(16))); o.chk2 = (await kdf(p2, o.salt2)).chk; o.key = (await kdf(p1 + "|" + p2, salt)).key; }
-  return o;
+  const salt = b64(crypto.getRandomValues(new Uint8Array(16))), k = await kdf(dbl ? p1 + "|" + p2 : p1, salt);
+  return { len, dbl: !!dbl, salt, chk: k.chk, key: k.key };
 }
-const metaOf = (n) => { const m = { on: true, len: n.len, dbl: n.dbl, salt: n.salt, chk: n.chk, at: Date.now() }; if (n.dbl){ m.salt2 = n.salt2; m.chk2 = n.chk2; } return m; };
+const metaOf = (n) => { const m = { on: true, len: n.len, dbl: n.dbl, salt: n.salt, chk: n.chk, at: Date.now() }; return m; };
 function vSetup(){
   if (noCrypto()) return;
   openSheet(T("Notes masquées"), (b, close) => {

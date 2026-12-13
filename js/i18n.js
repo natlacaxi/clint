@@ -73,6 +73,7 @@ const DICT = {
 "Code incorrect":["Wrong passcode","Codice errato","Falscher Code","Código incorrecto","Неверный код"],
 "Premier code":["First code","Primo codice","Erster Code","Primer código","Первый код"],
 "Deuxième code":["Second code","Secondo codice","Zweiter Code","Segundo código","Второй код"],
+"Codes erronés":["Wrong codes","Codici errati","Falsche Codes","Códigos incorrectos","Коды неверны"],
 "Deuxième code incorrect":["Second code wrong","Secondo codice errato","Zweiter Code falsch","Segundo código incorrecto","Второй код неверный"],
 "Double authentification":["Two-step passcode","Doppia autenticazione","Zwei-Schritt-Code","Doble autenticación","Двойная проверка"],
 "Vérification…":["Checking…","Verifica…","Prüfung…","Verificando…","Проверка…"],
