@@ -1,0 +1,37 @@
+
+:root{
+  --bg:#f2f2f7; --card:#ffffff; --pane:#ffffff; --ink:#000000; --sub:#8e8e93; --sep:#e5e5ea; --sel:#d1d1d6;
+  --fill:#ececf0; --gold:#eaa700; --gold-text:#b87d00; --gold-ink:#1d1400; --chk:#ffffff; --gold-soft:#fdeeb4;
+  --bubble:#fff0bd; --danger:#ff3b30; --ok:#34c759; --warn:#ff9f0a; --circle:#c7c7cc;
+  --shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.10);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --card:#1c1c1e; --pane:#101012; --ink:#ffffff; --sub:#98989f; --sep:#38383a; --sel:#3a3a3c;
+    --fill:#2c2c2e; --gold:#ffd60a; --gold-text:#ffd60a; --gold-ink:#1d1400; --chk:#000000; --gold-soft:#3b3410;
+    --bubble:#4a3e0c; --danger:#ff453a; --ok:#32d74b; --warn:#ff9f0a; --circle:#636366;
+    --shadow:0 0 0 .5px rgba(255,255,255,.08);
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#000000; --card:#1c1c1e; --pane:#101012; --ink:#ffffff; --sub:#98989f; --sep:#38383a; --sel:#3a3a3c;
+    --fill:#2c2c2e; --gold:#ffd60a; --gold-text:#ffd60a; --gold-ink:#1d1400; --chk:#000000; --gold-soft:#3b3410;
+    --bubble:#4a3e0c; --danger:#ff453a; --ok:#32d74b; --warn:#ff9f0a; --circle:#636366;
+    --shadow:0 0 0 .5px rgba(255,255,255,.08);
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;font-size:17px;line-height:1.3}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+[data-i]{display:inline-grid;place-items:center;font-style:normal}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+

@@ -1,0 +1,42 @@
+/* En-tête note : gauche | statut centré | actions à droite — jamais de chevauchement ni de débordement */
+.chead{display:grid!important;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto)!important;align-items:center;gap:8px;container-type:inline-size;overflow:hidden;padding-left:max(10px,var(--sal));padding-right:10px}
+.chl{display:flex;align-items:center;gap:4px;justify-self:start;min-width:0}
+.chead .csub{justify-self:center;justify-content:center;max-width:100%;min-width:0;padding:0;white-space:nowrap;overflow:hidden}
+.chead .csub span{overflow:hidden;text-overflow:ellipsis}
+.chead .cact{justify-self:end;flex:none;gap:4px}
+.savebtn{flex:none;white-space:nowrap}
+@container (max-width:640px){.savebtn #saveTxt{display:none}.savebtn{padding:9px 12px}}
+@container (max-width:440px){#convSubTxt{display:none}}
+.nwrap{width:100%;max-width:760px;margin-inline:auto}
+.tscroll{overflow-x:hidden}
+/* Digicode + règles (verre liquide) */
+.vlay,.gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab));overflow:auto;background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);animation:vin .28s cubic-bezier(.2,.8,.2,1)}
+.gate{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.vlay.out{opacity:0;transition:opacity .2s}
+@keyframes vin{from{opacity:0;transform:scale(1.04)}}
+.vbox{--k:clamp(50px,min(19vw,calc((100dvh - 300px)/4)),82px);display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:340px}
+.vbox h2{font-size:22px;font-weight:600}
+.vdots{display:flex;gap:16px;margin:22px 0 8px;height:14px}
+.vdots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);transition:background .12s,transform .12s}
+.vdots i.on{background:var(--ink);transform:scale(1.08)}
+.vdots.shake{animation:shake .4s}
+.verr{min-height:2.6em;font-size:14px;color:var(--danger);margin:6px 0 10px;max-width:300px}
+.vkeys{display:grid;grid-template-columns:repeat(3,var(--k));gap:calc(var(--k)*.2) calc(var(--k)*.28);justify-content:center;transition:opacity .2s}
+.vkeys.off{opacity:.35;pointer-events:none}
+.vk{width:var(--k);height:var(--k);border-radius:50%;display:grid;place-content:center;font-size:calc(var(--k)*.42);line-height:1;background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.12),inset 0 .5px 0 rgba(255,255,255,.6);transition:transform .15s,background .15s}
+.vk small{display:block;font-size:calc(var(--k)*.13);letter-spacing:.14em;font-weight:600;color:var(--sub);min-height:1em;margin-top:2px}
+.vk:active{transform:scale(.9);background:var(--gold-soft)}
+.vk.ghost,.vk.del{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.vk.ghost{pointer-events:none}.vk.del{font-size:calc(var(--k)*.34)}
+.vbar{margin-top:18px}.vbar button{color:var(--gold-text);font-size:17px;padding:10px 18px}
+html[data-gate="1"] #auth,html[data-gate="1"] #app{display:none!important}
+.gbox{width:100%;max-width:640px;background:color-mix(in srgb,var(--card) 80%,transparent);border-radius:30px;padding:22px 20px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 24px 70px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px;max-height:calc(100dvh - 32px)}
+.gbox h1{font-size:24px;letter-spacing:-.4px}
+.gbox .rules{flex:1;min-height:0}
+.rules{overflow:auto;overscroll-behavior:contain;padding-right:6px}
+dialog .rules{max-height:46dvh;margin-bottom:10px}
+.rules h3{font-size:16px;margin:14px 0 4px}.rules p{color:var(--sub);font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gblock{text-align:center;justify-items:center}.gblock .sh-btn{width:100%}
+.vspin{width:42px;height:42px;border-radius:50%;border:3px solid var(--sep);border-top-color:var(--gold);animation:vspin 1s linear infinite;margin-bottom:14px}
+@keyframes vspin{to{transform:rotate(360deg)}}

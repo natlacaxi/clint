@@ -1,0 +1,15 @@
+/* ---------- Écran large ou paysage : conversations à gauche, notes à droite ---------- */
+@media (min-width:900px),(min-width:640px) and (orientation:landscape){
+  #app{grid-template-columns:clamp(330px,34vw,430px) 1fr}
+  #app .pane-list,#app[data-view="conv"] .pane-list{display:flex;border-right:.5px solid var(--sep)}
+  #app .pane-conv,#app[data-view="conv"] .pane-conv{display:flex;animation:none}
+  .backbtn{display:none}
+  .chead{grid-template-columns:minmax(0,1fr) auto}
+  .ctitle{text-align:left}
+  #convTitle{text-align:left;font-size:20px;font-weight:700}
+  .csub{justify-content:flex-start;padding-left:4px}
+  dialog#sheet{margin:auto;border-radius:26px;padding-bottom:18px}
+}
+@media (max-width:480px){.savebtn #saveTxt{display:none}.savebtn{padding:9px 11px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
