@@ -67,3 +67,9 @@ input[type=color]{width:38px;height:28px;border:0;padding:0;background:none;bord
 #nBody,#nTitle{overflow-wrap:anywhere}
 @media(min-width:900px),(min-width:640px) and (orientation:landscape){#app[data-side="1"] .pane-list{animation:fadeIn .25s}}
 @keyframes fadeIn{from{opacity:0}}
+/* Texte de la note : occupe toute la largeur disponible, sans jamais déborder */
+.nwrap{width:100%;max-width:none;margin:0;padding-inline:clamp(16px,3.5vw,56px);box-sizing:border-box;min-width:0}
+#nTitle,#nBody{width:100%;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word}
+#nBody img,#nBody table,#nBody pre{max-width:100%}
+#nBody pre,#nBody table{overflow-x:auto;display:block}
+.tscroll{overflow-x:hidden}
