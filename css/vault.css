@@ -40,3 +40,30 @@ dialog .rules{max-height:46dvh;margin-bottom:10px}
 .gblock{text-align:center;justify-items:center}.gblock .sh-btn{width:100%}
 .vspin{width:42px;height:42px;border-radius:50%;border:3px solid var(--sep);border-top-color:var(--gold);animation:vspin 1s linear infinite;margin-bottom:14px}
 @keyframes vspin{to{transform:rotate(360deg)}}
+
+/* Digicode : noir profond */
+.vlay{background:#000;color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.vlay .vk{background:rgba(255,255,255,.12);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18)}
+.vlay .vk:active{background:rgba(255,255,255,.3)}
+.vlay .vdots i{border-color:#fff}.vlay .vdots i.on{background:#fff}
+.vlay .vk small,.vlay .vsub{color:rgba(255,255,255,.6)}
+.vlay .vbar button{color:var(--gold)}
+.vspin{border-color:rgba(255,255,255,.2);border-top-color:var(--gold)}
+/* Sélection de texte : jaune du site par défaut, couleur au choix dans Réglages */
+::selection{background:var(--sel,color-mix(in srgb,var(--gold) 55%,transparent));color:inherit}
+::-moz-selection{background:var(--sel,color-mix(in srgb,var(--gold) 55%,transparent));color:inherit}
+.selrow{display:flex;align-items:center;gap:8px}
+input[type=color]{width:38px;height:28px;border:0;padding:0;background:none;border-radius:8px}
+/* Barres de défilement maison, aux couleurs du site */
+::-webkit-scrollbar{width:10px;height:10px;background:transparent}
+::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--gold) 55%,transparent);border:3px solid transparent;background-clip:content-box;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);background-clip:content-box}
+::-webkit-scrollbar-button,::-webkit-scrollbar-corner{display:none;width:0;height:0}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--gold) 60%,transparent) transparent}}
+/* Le texte ne touche plus les bords ni la barre de défilement */
+.lscroll,.tscroll{scrollbar-gutter:stable}
+.nwrap{padding-inline:clamp(18px,4vw,36px)}
+#nBody,#nTitle{overflow-wrap:anywhere}
+@media(min-width:900px),(min-width:640px) and (orientation:landscape){#app[data-side="1"] .pane-list{animation:fadeIn .25s}}
+@keyframes fadeIn{from{opacity:0}}

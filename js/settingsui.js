@@ -27,6 +27,10 @@ function settingsSheet(){
       ac.append(s);
     });
     row(l, "Couleur d'accent", ac);
+    { const w = el("div", "selrow"), ci = el("input"), rb = el("button", "chip", T("Par défaut")); ci.type = "color"; ci.value = settings.sel || settings.accent || DEF.accent; rb.type = "button";
+      ci.oninput = () => { settings.sel = ci.value; saveSettings(); };
+      rb.onclick = () => { settings.sel = ""; ci.value = settings.accent || DEF.accent; saveSettings(); };
+      w.append(ci, rb); row(l, T("Couleur de sélection du texte"), w); }
     group("Notes par défaut"); l = card();
     row(l, T("Police"), sel("font", [["", "Système"], ["Georgia,serif", "Serif"], ["Menlo,Consolas,monospace", "Mono"], ["'Snell Roundhand','Comic Sans MS',cursive", "Cursive"]]));
     row(l, T("Taille du texte"), rng("fs", 14, 28, 1, " px"));
