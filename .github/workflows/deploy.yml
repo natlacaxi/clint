@@ -3,6 +3,7 @@ name: Deploy TalcoInterimCloud
 on:
   push:
     branches: [main]
+    paths-ignore: ['.github/**']
   workflow_dispatch:
 
 permissions:
@@ -23,29 +24,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Décompresser le zip à la racine et commit
+      - name: Décompresser le zip et écraser les anciens fichiers
         run: |
-          ZIP="$(ls *.zip 2>/dev/null | head -n 1)"
+          ZIP="$(find . -maxdepth 1 -name '*.zip' | head -n 1)"
           if [ -n "$ZIP" ]; then
-            echo "Décompression de $ZIP à la racine"
-            unzip -o -q "$ZIP" -d .
-            git config user.name "github-actions"
-            git config user.email "github-actions@users.noreply.github.com"
-            git add -A
-            git diff --cached --quiet || (git commit -m "Fichiers extraits de $ZIP" && git push)
+            echo "Zip trouvé : $ZIP"
+            rm -rf /tmp/x && mkdir /tmp/x
+            unzip -o -q "$ZIP" -d /tmp/x
+            IDX="$(find /tmp/x -name index.html | head -n 1)"
+            [ -n "$IDX" ] || { echo "index.html absent du zip"; find /tmp/x; exit 1; }
+            rsync -a --exclude '.github' --exclude '*.zip' "$(dirname "$IDX")"/ ./
           fi
-          echo "Contenu de la racine :"
-          ls -la
+          echo "== Racine après extraction =="; ls -la
+          [ -f index.html ] || { echo "index.html introuvable à la racine"; exit 1; }
+
+      - name: Commit des fichiers (le zip reste en place)
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git status --short | head -n 30
+          if git diff --cached --quiet; then
+            echo "Rien à commit"
+          else
+            git commit -m "Mise à jour depuis le zip"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Préparer le site
         run: |
-          [ -f index.html ] || { echo "index.html introuvable à la racine"; ls -R; exit 1; }
           V="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '*.zip' ./ _site/
           sed -i "s/__V__/$V/g" _site/index.html _site/sw.js
           echo "{\"v\":\"$V\"}" > _site/version.json
           touch _site/.nojekyll
+          echo "== Site publié =="; ls -la _site
 
       - uses: actions/configure-pages@v5
 
