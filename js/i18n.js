@@ -73,7 +73,9 @@ const DICT = {
 "Code incorrect":["Wrong passcode","Codice errato","Falscher Code","Código incorrecto","Неверный код"],
 "Premier code":["First code","Primo codice","Erster Code","Primer código","Первый код"],
 "Deuxième code":["Second code","Secondo codice","Zweiter Code","Segundo código","Второй код"],
-"Codes erronés":["Wrong codes","Codici errati","Falsche Codes","Códigos incorrectos","Коды неверны"],
+"Un ou plusieurs codes erronés":["One or more codes are wrong","Uno o più codici errati","Ein oder mehrere Codes sind falsch","Uno o más códigos incorrectos","Один или несколько кодов неверны"],
+"Stockage":["Storage","Archiviazione","Speicher","Almacenamiento","Хранилище"],
+"Taille totale des notes":["Total size of notes","Dimensione totale delle note","Gesamtgröße der Notizen","Tamaño total de las notas","Общий размер заметок"],
 "Deuxième code incorrect":["Second code wrong","Secondo codice errato","Zweiter Code falsch","Segundo código incorrecto","Второй код неверный"],
 "Double authentification":["Two-step passcode","Doppia autenticazione","Zwei-Schritt-Code","Doble autenticación","Двойная проверка"],
 "Vérification…":["Checking…","Verifica…","Prüfung…","Verificando…","Проверка…"],
@@ -96,6 +98,8 @@ const DICT = {
 "Retirer mon consentement":["Withdraw consent","Revoca il consenso","Zustimmung widerrufen","Retirar consentimiento","Отозвать согласие"],
 "Tu as accepté ces règles":["You accepted these rules","Hai accettato queste regole","Du hast diese Regeln akzeptiert","Has aceptado estas normas","Вы приняли эти правила"]
 };
+const fmtSize = (b) => { const u = LANG === "fr" ? ["o", "Ko", "Mo"] : LANG === "ru" ? ["Б", "КБ", "МБ"] : ["B", "KB", "MB"], f = (x, d) => x.toLocaleString(LOCS[LANG], { maximumFractionDigits: d });
+  return b < 1024 ? b + " " + u[0] : b < 1048576 ? f(b / 1024, 1) + " " + u[1] : f(b / 1048576, 2) + " " + u[2]; };
 const T = (s) => { const r = DICT[s]; return LANG === "fr" || !r ? s : (r[IDX[LANG]] || s); };
 document.documentElement.lang = LANG;
 /* Traduit le HTML statique (textes + placeholder / aria-label / title) */

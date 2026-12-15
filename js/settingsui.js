@@ -43,6 +43,8 @@ function settingsSheet(){
     const on = el("input"); on.type = "checkbox"; on.className = "swc"; on.checked = isOnline();
     on.onchange = () => { localStorage.setItem("talco.online", on.checked ? "1" : "0"); applyOnline(); toast(on.checked ? "En ligne : synchronisation avec le serveur" : "Hors ligne : enregistré sur l'appareil"); };
     row(l, "En ligne (enregistrement sur le serveur)", on);
+    group(T("Stockage")); l = card();
+    row(l, T("Taille totale des notes"), el("span", "", fmtSize(new Blob([JSON.stringify(data.convs || {}) + JSON.stringify(data.msgs || {})]).size)));
     group(T("Langue")); l = card();
     row(l, T("Langue"), (() => { const s = el("select"); Object.entries(LANGS).forEach(([k, n]) => { const o = el("option", "", n); o.value = k; s.append(o); }); s.value = LANG; s.onchange = () => { settings.lang = s.value; localStorage.setItem("talco.lang", s.value); saveSettings(); setTimeout(() => location.reload(), 900); }; return s; })());
     group(T("Notes masquées")); l = card(); vSettings(l, row, close);

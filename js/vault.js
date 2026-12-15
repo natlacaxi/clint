@@ -80,7 +80,7 @@ function vLoad(ms){ return new Promise((r) => { const o = el("div", "vlay"); o.i
 const noCrypto = () => { if (window.crypto?.subtle) return false; toast("Navigateur non compatible (HTTPS requis)"); return true; };
 const blankNote = () => ({ title: "", body: "", html: "", folder: "Notes", tags: {}, pinned: false });
 async function checkBoth(p1, p2){
-  const L = lkGet(), m = vm(), base = T("Codes erronés");
+  const L = lkGet(), m = vm(), base = T("Un ou plusieurs codes erronés");
   if (L.until > Date.now()) return { ok: false, until: L.until, pre: base };
   let ok, key = null;
   if (m.salt2){ ok = (await kdf(p1, m.salt)).chk === m.chk && (await kdf(p2, m.salt2)).chk === m.chk2; if (ok) key = (await kdf(p1 + "|" + p2, m.salt)).key; }
