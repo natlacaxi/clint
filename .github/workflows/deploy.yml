@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Décompresser le zip et écraser les anciens fichiers
+      - name: Décompresser le zip, écraser les anciens fichiers, supprimer le zip
         run: |
           ZIP="$(find . -maxdepth 1 -name '*.zip' | head -n 1)"
           if [ -n "$ZIP" ]; then
@@ -34,11 +34,12 @@ jobs:
             IDX="$(find /tmp/x -name index.html | head -n 1)"
             [ -n "$IDX" ] || { echo "index.html absent du zip"; find /tmp/x; exit 1; }
             rsync -a --exclude '.github' --exclude '*.zip' "$(dirname "$IDX")"/ ./
+            rm -f "$ZIP"
           fi
           echo "== Racine après extraction =="; ls -la
           [ -f index.html ] || { echo "index.html introuvable à la racine"; exit 1; }
 
-      - name: Commit des fichiers (le zip reste en place)
+      - name: Commit des fichiers extraits
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
